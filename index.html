@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Secure Access Key</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:#0b0f1a;
+  font-family: Arial, sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:white;
+}
+
+.panel{
+  width:360px;
+  background:#111827;
+  border-radius:15px;
+  padding:20px;
+  box-shadow:0 0 25px rgba(0,255,255,0.2);
+}
+
+.title{
+  text-align:center;
+  font-size:20px;
+  font-weight:bold;
+  margin-bottom:10px;
+}
+
+.log{
+  background:black;
+  padding:10px;
+  font-family:monospace;
+  font-size:13px;
+  color:#00ff88;
+  border-radius:8px;
+  height:80px;
+  overflow:auto;
+  margin-bottom:15px;
+}
+
+select,button{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:25px;
+  margin-top:10px;
+  font-size:15px;
+}
+
+select{
+  background:#1f2937;
+  color:white;
+}
+
+button{
+  background:linear-gradient(90deg,#00f2ff,#ff00d4);
+  color:black;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.key-box{
+  margin-top:15px;
+  background:black;
+  padding:10px;
+  border-radius:8px;
+  text-align:center;
+  font-family:monospace;
+  display:none;
+}
+
+.copy{
+  margin-top:10px;
+  background:#00ff88;
+}
+
+.msg{
+  text-align:center;
+  margin-top:8px;
+  color:lime;
+}
+</style>
+</head>
+
+<body>
+
+<div class="panel">
+  <div class="title">SECURE ACCESS PANEL</div>
+
+  <div class="log" id="log">
+    [System] Waiting for action...
+  </div>
+
+  <select id="region">
+    <option>Region Server 1</option>
+    <option>Region Server 2</option>
+    <option>Region Server 3 (Secure)</option>
+  </select>
+
+  <button onclick="generateKey()">Generate Access Key</button>
+
+  <div class="key-box" id="keyBox">
+    <div id="keyText"></div>
+    <button class="copy" onclick="copyKey()">COPY KEY</button>
+  </div>
+
+  <div class="msg" id="msg"></div>
+</div>
+
+<script>
+function generateKey(){
+  const region = document.getElementById("region").value;
+  const key = "ZNROX-" + Math.random().toString(36).substring(2,6).toUpperCase()
+            + "-" + Math.floor(1000 + Math.random()*9000);
+
+  document.getElementById("log").innerHTML +=
+    "<br>[System] "+region+" connected...";
+  document.getElementById("log").innerHTML +=
+    "<br>[System] Access key generated.";
+
+  document.getElementById("keyText").innerText = key;
+  document.getElementById("keyBox").style.display = "block";
+}
+
+function copyKey(){
+  const key = document.getElementById("keyText").innerText;
+  navigator.clipboard.writeText(key);
+  document.getElementById("msg").innerText = "Key Copied ✔";
+}
+</script>
+
+</body>
+</html>
